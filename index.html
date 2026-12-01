@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinilo · Iniciar sesión</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎵%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="pagina-login">
+    <main class="login">
+        <div class="login-card">
+            <div class="brand brand-grande"><span class="logo">♪</span> Vinilo</div>
+            <p class="lema">Tu biblioteca de álbumes y canciones</p>
+
+            <div class="tabs" role="tablist">
+                <button id="tab-login" class="tab activa" type="button" role="tab" aria-selected="true">Iniciar sesión</button>
+                <button id="tab-registro" class="tab" type="button" role="tab" aria-selected="false">Registrarme</button>
+            </div>
+
+            <p id="aviso" class="aviso" role="status" hidden></p>
+
+            <form id="form-login" novalidate>
+                <div class="campo">
+                    <label for="login-email">Correo</label>
+                    <input id="login-email" name="email" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+                    <span class="error" data-error="email"></span>
+                </div>
+                <div class="campo">
+                    <label for="login-password">Contraseña</label>
+                    <input id="login-password" name="password" type="password" placeholder="••••••" autocomplete="current-password">
+                    <span class="error" data-error="password"></span>
+                </div>
+                <span class="error error-general" data-error="general"></span>
+                <button class="btn primario ancho" type="submit">Entrar</button>
+                <p class="pista">Para probar: <code>admin@musica.com</code> / <code>admin123</code></p>
+            </form>
+
+            <form id="form-registro" novalidate hidden>
+                <div class="campo">
+                    <label for="registro-email">Correo</label>
+                    <input id="registro-email" name="email" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+                    <span class="error" data-error="email"></span>
+                </div>
+                <div class="campo">
+                    <label for="registro-password">Contraseña</label>
+                    <input id="registro-password" name="password" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+                    <span class="error" data-error="password"></span>
+                </div>
+                <span class="error error-general" data-error="general"></span>
+                <button class="btn primario ancho" type="submit">Crear cuenta</button>
+            </form>
+        </div>
+    </main>
+
+    <script type="module" src="js/pages/login.page.js"></script>
+</body>
+</html>

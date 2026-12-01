@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinilo · Mi biblioteca</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎵%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-in">
+            <div class="brand"><span class="logo">♪</span> Vinilo</div>
+            <div class="topbar-der">
+                <span id="rol-badge" class="badge"></span>
+                <button id="btn-salir" class="btn fantasma" type="button">Cerrar sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="hero">
+            <h1>Tu biblioteca musical</h1>
+            <p id="contador" class="suave"></p>
+        </section>
+
+        <div class="toolbar">
+            <input id="buscar" type="search" placeholder="Buscar álbum o artista…" aria-label="Buscar álbum o artista">
+            <select id="filtro-artista" aria-label="Filtrar por artista"></select>
+            <button id="btn-nuevo" class="btn primario" type="button">+ Nuevo álbum</button>
+        </div>
+
+        <div id="grid" class="grid"></div>
+        <p id="vacio" class="vacio" hidden>No encontramos álbumes con esa búsqueda.</p>
+    </main>
+
+    <!-- Detalle del álbum (se llena desde JS) -->
+    <dialog id="dlg-detalle" class="modal grande">
+        <div id="detalle-contenido"></div>
+    </dialog>
+
+    <!-- Crear / editar álbum -->
+    <dialog id="dlg-album" class="modal">
+        <form id="form-album" novalidate>
+            <header class="modal-head">
+                <h2 id="titulo-form">Nuevo álbum</h2>
+                <button class="icono" type="button" data-cerrar aria-label="Cerrar">✕</button>
+            </header>
+
+            <div class="campo">
+                <label for="f-artista">Artista</label>
+                <select id="f-artista" name="artista_id"></select>
+                <span class="error" data-error="artista_id"></span>
+                <button id="btn-nuevo-artista" class="enlace" type="button">+ Nuevo artista</button>
+
+                <div id="bloque-artista" class="bloque-artista" hidden>
+                    <div class="fila-form">
+                        <input name="nombre" type="text" placeholder="Nombre del artista" maxlength="100" aria-label="Nombre del artista">
+                        <input name="pais" type="text" placeholder="País (opcional)" maxlength="60" aria-label="País">
+                        <button id="btn-crear-artista" class="btn secundario" type="button">Crear</button>
+                    </div>
+                    <span class="error" data-error="nombre"></span>
+                    <span class="error" data-error="pais"></span>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="f-titulo">Título</label>
+                <input id="f-titulo" name="titulo" type="text" maxlength="150" placeholder="Nombre del álbum">
+                <span class="error" data-error="titulo"></span>
+            </div>
+
+            <div class="dos-columnas">
+                <div class="campo">
+                    <label for="f-anio">Año</label>
+                    <input id="f-anio" name="anio" type="number" placeholder="2024">
+                    <span class="error" data-error="anio"></span>
+                </div>
+                <div class="campo">
+                    <label for="f-genero">Género</label>
+                    <input id="f-genero" name="genero" type="text" maxlength="60" placeholder="Rock, Pop, Hip hop…">
+                    <span class="error" data-error="genero"></span>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="f-portada">Portada (URL, opcional)</label>
+                <input id="f-portada" name="portada_url" type="text" placeholder="https://…">
+                <span class="error" data-error="portada_url"></span>
+            </div>
+
+            <span class="error error-general" data-error="general"></span>
+
+            <footer class="modal-pie">
+                <button class="btn fantasma" type="button" data-cerrar>Cancelar</button>
+                <button id="btn-guardar-album" class="btn primario" type="submit">Crear álbum</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <!-- Confirmación -->
+    <dialog id="dlg-confirmar" class="modal pequeno">
+        <div class="confirmar">
+            <h2>¿Estás seguro?</h2>
+            <p id="confirmar-texto"></p>
+            <div class="modal-pie">
+                <button id="confirmar-cancelar" class="btn fantasma" type="button">Cancelar</button>
+                <button id="confirmar-ok" class="btn peligro" type="button">Eliminar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <script type="module" src="js/pages/app.page.js"></script>
+</body>
+</html>
